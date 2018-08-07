@@ -30,6 +30,6 @@
 
 Для терминалов существуют следущие АПИ:
 
-- [Пополнение кошелька](TerminalPaymentCashIn.md)
-- [Оплата через востокплат](TerminalPaymentVostokPlat.md)
-- [Оплата по номеру терминала](TerminalPaymentPayForGoods.md)
+- [Пополнение кошелька](TerminalPaymentCashIn)
+- [Оплата через востокплат](TerminalPaymentVostokPlat)
+- [Оплата по номеру терминала](TerminalPaymentPayForGoods)
