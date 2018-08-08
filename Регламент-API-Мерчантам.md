@@ -210,12 +210,83 @@
 
 #### WebShopResponse
 
-Пример подписанной XML приведён [здесь](https://github.com/allpaykz/documentation/tree/master/webshop-integration/XML_examples).
 
 <details>
- <summary>Summary Goes Here</summary>
- ...this is hidden, collapsable content...
+ <summary>Пример XML</summary>
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<WSResp:WebShopResponse xmlns:WSResp="http://allpay.kz/xsd/1.0.0/WebShopResponse.xsd"
+                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                        xsi:schemaLocation="http://allpay.kz/xsd/1.0.0/WebShopResponse.xsd">
+    <WSResp:InvoiceNumber>123456890</WSResp:InvoiceNumber>
+    <WSResp:Transaction>
+        <WSResp:TransactionId>String</WSResp:TransactionId>
+        <WSResp:Status>String</WSResp:Status>
+        <WSResp:StatusDescription>String</WSResp:StatusDescription>
+    </WSResp:Transaction>
+    <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
+        <SignedInfo>
+            <CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments"/>
+            <SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/>
+            <Reference URI="">
+                <Transforms>
+                    <Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+                </Transforms>
+                <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+                <DigestValue>iN6CHtvVOCF+cbzSp2SarMY/Sf4=</DigestValue>
+            </Reference>
+        </SignedInfo>
+        <SignatureValue>wrCvdbJCV6v2tKwVQp7Iukh3deTOO6kKDePBmcXz69CGo77SW3KxCE0FxltgtKhB0hJ2HLofUaZ2
+            BBtqq/l6h8RuPM5hZVgaAWjS+z2k9uLJx1KC9eluBRXKO9rDiafLEqRYQuOdmw8qE9nnuZi9ZtEw
+            EmroWD6/xcEdiDMT49s=
+        </SignatureValue>
+    </Signature>
+</WSResp:WebShopResponse>
+```
+
 </details>
+
+<br />
+
+
+<details>
+ <summary>Пример подписанной XML</summary>
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<WSResp:WebShopResponse xmlns:WSResp="http://allpay.kz/xsd/1.0.0/WebShopResponse.xsd"
+                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                        xsi:schemaLocation="http://allpay.kz/xsd/1.0.0/WebShopResponse.xsd">
+    <WSResp:InvoiceNumber>123456890</WSResp:InvoiceNumber>
+    <WSResp:Transaction>
+        <WSResp:TransactionId>String</WSResp:TransactionId>
+        <WSResp:Status>String</WSResp:Status>
+        <WSResp:StatusDescription>String</WSResp:StatusDescription>
+    </WSResp:Transaction>
+    <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
+        <SignedInfo>
+            <CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments"/>
+            <SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/>
+            <Reference URI="">
+                <Transforms>
+                    <Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+                </Transforms>
+                <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+                <DigestValue>iN6CHtvVOCF+cbzSp2SarMY/Sf4=</DigestValue>
+            </Reference>
+        </SignedInfo>
+        <SignatureValue>wrCvdbJCV6v2tKwVQp7Iukh3deTOO6kKDePBmcXz69CGo77SW3KxCE0FxltgtKhB0hJ2HLofUaZ2
+            BBtqq/l6h8RuPM5hZVgaAWjS+z2k9uLJx1KC9eluBRXKO9rDiafLEqRYQuOdmw8qE9nnuZi9ZtEw
+            EmroWD6/xcEdiDMT49s=
+        </SignatureValue>
+    </Signature>
+</WSResp:WebShopResponse>
+```
+
+</details>
+
+<br />
 
 1. `WSResp:InvoiceNumber` Номер заказа магазина. Может отсутствовать в случае ошибок в WebshopRequest полученном от магазина
 2. `WSResp:Transaction` Составное поле. Описывает транзакцию
