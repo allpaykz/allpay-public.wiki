@@ -72,11 +72,13 @@
 <details>
  <summary>Пример подписанной XML</summary>
 <p>
+
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <xml-object>
 </xml-object>
 ```
+
 </p>
 </details>
 
