@@ -70,23 +70,8 @@
 #### WebShopRequest
 
 <details>
- <summary>Пример подписанной XML</summary>
-<p>
-
-```xml
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<xml-object>
-</xml-object>
-```
-
-</p>
-</details>
-
-
-<br />
-
-<details>
  <summary>Пример XML</summary>
+
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <WSReq:WebShopRequest xmlns:WSReq="http://allpay.kz/xsd/1.0.0/WebShopRequest.xsd"
@@ -137,6 +122,67 @@
     </Signature>
 </WSReq:WebShopRequest>
 ```
+
+</details>
+
+<br />
+
+<details>
+ <summary>Пример подписанной XML</summary>
+<p>
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<WSReq:WebShopRequest xmlns:WSReq="http://allpay.kz/xsd/1.0.0/WebShopRequest.xsd"
+                      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                      xsi:schemaLocation="http://allpay.kz/xsd/1.0.0/WebShopRequest.xsd">
+    <WSReq:ShopName>string</WSReq:ShopName>
+    <WSReq:InvoiceNumber>string</WSReq:InvoiceNumber>
+    <WSReq:Merchant>
+        <WSReq:MerchantID>string</WSReq:MerchantID>
+        <WSReq:WalletID>string</WSReq:WalletID>
+    </WSReq:Merchant>
+    <!--Optional:-->
+    <WSReq:Cart>
+        <!--1 or more repetitions:-->
+        <WSReq:Items>
+            <WSReq:Code>string</WSReq:Code>
+            <WSReq:Name>string</WSReq:Name>
+            <!--Optional:-->
+            <WSReq:Description>string</WSReq:Description>
+            <WSReq:Quantity>1000.00</WSReq:Quantity>
+            <WSReq:Cost>1000.00</WSReq:Cost>
+        </WSReq:Items>
+    </WSReq:Cart>
+    <WSReq:TotalCost>1000.00</WSReq:TotalCost>
+    <!--Optional:-->
+    <WSReq:SuccessLink>string</WSReq:SuccessLink>
+    <!--Optional:-->
+    <WSReq:FailureLink>string</WSReq:FailureLink>
+    <WSReq:ResponseURL>string2</WSReq:ResponseURL>
+    <WSReq:TimeoutInSeconds>600</WSReq:TimeoutInSeconds>
+    <WSReq:AutoTransaction>false</WSReq:AutoTransaction>
+    <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
+        <SignedInfo>
+            <CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments"/>
+            <SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/>
+            <Reference URI="">
+                <Transforms>
+                    <Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+                </Transforms>
+                <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+                <DigestValue>WvtifmGYsFTzrV9eMVJcSxs2WHQ=</DigestValue>
+            </Reference>
+        </SignedInfo>
+        <SignatureValue>FyvvSKXotxTQ6pzuBY4UWUS8U/upHDHtxFstpCFG2vvi5GeUl8HFo5E3vxOetC26+a3SS9MmAIGa
+            DxvcHz2VH4KgwbbyCm/H3kH9XXKBUSYUojpnaUZ4Ton3yo0WUHQ9NjLTBhBrwh9CuwpU7nEC2mUL
+            h5POSYjbUcgdliTNwDk=
+        </SignatureValue>
+    </Signature>
+</WSReq:WebShopRequest>
+```
+
+</p>
 </details>
 
 <br />
