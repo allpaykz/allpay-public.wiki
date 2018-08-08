@@ -69,7 +69,12 @@
 
 #### WebShopRequest
 
-Пример подписанной XML приведён [здесь](https://github.com/allpaykz/documentation/tree/master/webshop-integration/XML_examples).
+<details>
+ <summary>Пример подписанной XML</summary>
+```xml
+```
+</details>
+
 <details>
  <summary>Пример XML</summary>
  ```xml
