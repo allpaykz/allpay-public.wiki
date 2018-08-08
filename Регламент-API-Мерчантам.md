@@ -44,7 +44,7 @@
 2. Покупатель выбирает систему Allpay в качестве способа платежа
 3. Покупатель попадает на портал Allpay для авторизации платежа
 4. Покупатель подтверждает платеж
-5. Сумма электронных денег за вычетом предусмотренных комиссий переводятся с электронного кошелька Покупателя на электронный кошелек Мерчанта 
+5. Сумма электронных денег за вычетом предусмотренных комиссий переводятся с электронного кошелька Покупателя на электронный кошелек Мерчанта
 6. Allpay сообщает магазину о результате платежа посредством вызова заранее определённого веб-сервиса (URL на сайте продавца)
 
 ### ТЕХНИЧЕСКИЕ ДЕТАЛИ ВЗАИМОДЕЙСТВИЯ
@@ -52,7 +52,7 @@
 Схема взаимодействия онлайн магазина и ПС Allpay
 
 1. Покупатель формирует корзину на сайте магазина
-2. Покупатель выбирает ПС Allpay в качестве способа оплаты 
+2. Покупатель выбирает ПС Allpay в качестве способа оплаты
 3. Сайт магазина формирует HTTP POST запрос, и перенаправляет Покупателя на портал ПС Allpay https://mfs.allpay.kz/mfs/WebShopPayment.xhtml. В параметры `HTTP POST` запроса должно быть указано два значения:
  * webshopRequest – Запрос в ПС от магазина, XML сообщение WebShopRequest.
  * loginName - дополнительное необязательное поле для предзаполненного логина на странице входа.
@@ -73,13 +73,13 @@
 
 1. `WSReq:ShopName` Название магазина, которое будет видеть Покупатель на странице подтверждения платежей. Обязательное для заполнения
 2. `WSReq:InvoiceNumber` Номер заказа, поле должно быть уникальным в базе данных магазина. Обязательное для заполнения
-3. `WSReq:Merchant` Составное поле, описывающее аккаунт магазина в ПС Allpay. Обязательное для заполнения 
+3. `WSReq:Merchant` Составное поле, описывающее аккаунт магазина в ПС Allpay. Обязательное для заполнения
  * `WSReq:MerchantID` Идентификатор магазина в ПС. Выдается в момент заключения договора. Обязательное для заполнения
  * `WSReq:WalletID` Идентификатор счета в ПС. На этот счет будут переводится деньги от Покупателя. Выдается в момент заключения договора. Обязательное для заполнения
 4. `WSReq:Cart` Составное поле, описывающее товары в корзине Покупателя.
  * `WSReq:Items` Составное поле. Описание одной товарной позиции
- * `WSReq:Code` Код товара 
- * `WSReq:Name` Название товара 
+ * `WSReq:Code` Код товара
+ * `WSReq:Name` Название товара
  * `WSReq:Description` Описание товара
  * `WSReq:Quantity` Количество товара в соответствующей мере измерения
  * `WSReq:Cost` Стоимость товара
@@ -95,6 +95,11 @@
 #### WebShopResponse
 
 Пример подписанной XML приведён [здесь](https://github.com/allpaykz/documentation/tree/master/webshop-integration/XML_examples).
+
+<details>
+ <summary>Summary Goes Here</summary>
+ ...this is hidden, collapsable content...
+</details>
 
 1. `WSResp:InvoiceNumber` Номер заказа магазина. Может отсутствовать в случае ошибок в WebshopRequest полученном от магазина
 2. `WSResp:Transaction` Составное поле. Описывает транзакцию
@@ -118,13 +123,13 @@
 
 #### ВЕРСИИ ПРОТОКОЛА
 
-##### Первая версия протокола. 
+##### Первая версия протокола.
 
 При отправке [WebShopResponse](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopResponse.xsd) интегрирующейся стороне, ПС проверяет только статус HTTP запроса. Если HTTP.statusCode = 200, то платеж завершается, в противном случае платеж отклоняется.
 
 ##### Вторая версия протокола
 
-При отправке [WebShopResponse](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopResponse.xsd) интегрирующейся стороне, ПС ждет ответа в формате [WebShopCustomerResponse](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopCustomerResponse.xsd). Описание смотрите [здесь](#webshopcustomerresponse) 
+При отправке [WebShopResponse](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopResponse.xsd) интегрирующейся стороне, ПС ждет ответа в формате [WebShopCustomerResponse](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopCustomerResponse.xsd). Описание смотрите [здесь](#webshopcustomerresponse)
 
 В запросе [WebShopRequest](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopRequest.xsd) есть элемент protocolVersion, который работает следующим образом:
 1. Если значение не внесено или равно 1, то обработка пройдет по первой версии протокола.
@@ -152,4 +157,3 @@
 ##### РЕАЛИЗАЦИЯ НА ЯЗЫКЕ PHP
 
 Исходный код проекта и описание [здесь](https://github.com/allpaykz/webshop_integration)
-
