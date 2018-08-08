@@ -77,8 +77,8 @@
 
 <details>
  <summary>Пример XML</summary>
- ```xml
- <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <WSReq:WebShopRequest xmlns:WSReq="http://allpay.kz/xsd/1.0.0/WebShopRequest.xsd"
                       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                       xsi:schemaLocation="http://allpay.kz/xsd/1.0.0/WebShopRequest.xsd">
