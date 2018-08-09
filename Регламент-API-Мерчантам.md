@@ -364,11 +364,6 @@
 
 При отправке [WebShopResponse](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopResponse.xsd) интегрирующейся стороне, ПС ждет ответа в формате [WebShopCustomerResponse](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopCustomerResponse.xsd). Описание смотрите [здесь](#webshopcustomerresponse)
 
-В запросе [WebShopRequest](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopRequest.xsd) есть элемент protocolVersion, который работает следующим образом:
-1. Если значение не внесено или равно 1, то обработка пройдет по первой версии протокола.
-2. Если значени равно 2, то обработка пройдет по второй версии протокола.
-3. Если внесено какое-либо другое значение, то при обработке бросится ошибка. На нашей стороне платеж будет в статусе "PENDING". После 5-ой попытки провести платеж, система отправит разработчику письмо с ошибкой.
-
 ### ИСПОЛЬЗОВАНИЕ ТЕСТОВОЙ СИСТЕМЫ ALLPAY
 
 Для тестирования сервисов можно подключится к тестовой инфраструктуре ПС Allpay. Запрос на получение доступа к тестовому серверу отправляйте на почту techsupport@allpay.kz
