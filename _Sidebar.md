@@ -2,8 +2,8 @@
 
 1. [Введение. Список доступных интеграций](Home)
 2. [SOAP API](SOAP-API)
-   1. [Терминальные операции без участия провайдера](TerminalPayment)
-      1. [Пополнение через терминал](TerminalPaymentCashIn)
+   1. [Терминальные операции](TerminalPayment)
+      1. [Пополнение](TerminalPaymentCashIn)
       2. [Оплата по номеру терминала](TerminalPaymentPayForGoods)
    2. [Терминальная оплата услуг](%D0%9E%D0%BF%D0%BB%D0%B0%D1%82%D0%B0-%D1%83%D1%81%D0%BB%D1%83%D0%B3-%D1%87%D0%B5%D1%80%D0%B5%D0%B7-%D0%B0%D0%BF%D0%B8-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2)
 3. [Описание API подключения allpay для оплаты](%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82-API-%D0%9C%D0%B5%D1%80%D1%87%D0%B0%D0%BD%D1%82%D0%B0%D0%BC)
