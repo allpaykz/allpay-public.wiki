@@ -14,7 +14,6 @@
  2. [WesbshopRequest](#webshoprequest)
  2. [WebshopResponse](#webshopresponse)
  2. [WebshopCustomerResponse](#webshopcustomerresponse)
-1. [Версии протокола](#ВЕРСИИ-ПРОТОКОЛА)
 2. [ИСПОЛЬЗОВАНИЕ ТЕСТОВОЙ СИСТЕМЫ ALLPAY](#ИСПОЛЬЗОВАНИЕ-ТЕСТВОЙ-СИСТЕМЫ-ALLPAY)
 2. [ПРИМЕРЫ ДЕМО РЕАЛИЗАЦИЙ](#ПРИМЕРЫ-РЕАЛИЗАЦИЙ)
  3. [НА ЯЗЫКЕ JAVA](#РЕАЛИЗАЦИЯ-НА-ЯЗЫКЕ-java)
