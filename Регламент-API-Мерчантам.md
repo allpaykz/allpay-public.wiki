@@ -357,14 +357,6 @@
 |PENDING |doesn't required|
 |FAIL    |required        |
 
-#### ВЕРСИИ ПРОТОКОЛА
-
-##### Первая версия протокола.
-
-При отправке [WebShopResponse](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopResponse.xsd) интегрирующейся стороне, ПС проверяет только статус HTTP запроса. Если HTTP.statusCode = 200, то платеж завершается, в противном случае платеж отклоняется.
-
-##### Вторая версия протокола
-
 При отправке [WebShopResponse](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopResponse.xsd) интегрирующейся стороне, ПС ждет ответа в формате [WebShopCustomerResponse](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopCustomerResponse.xsd). Описание смотрите [здесь](#webshopcustomerresponse)
 
 В запросе [WebShopRequest](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopRequest.xsd) есть элемент protocolVersion, который работает следующим образом:
