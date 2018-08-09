@@ -6,7 +6,7 @@ function check-word {
 # check-word 'АПИ' '-i'
 # check-word 'Allpay'
 # check-word 'олпей'
-check-word 'СЭД' '-i'
+# check-word 'СЭД' '-i'
 
 function fix {
     sed -i -- 's/олпей/allpay/g' *.md
