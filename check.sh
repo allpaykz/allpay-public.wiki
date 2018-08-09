@@ -5,5 +5,11 @@ function check-word {
 }
 # check-word 'АПИ' '-i'
 # check-word 'Allpay'
-check-word 'олпей'
-# check-word 'СЭД' '-i'
+# check-word 'олпей'
+check-word 'СЭД' '-i'
+
+function fix {
+    sed -i -- 's/олпей/allpay/g' *.md
+    sed -i -- 's/Олпей/Allpay/g' *.md
+}
+# fix
