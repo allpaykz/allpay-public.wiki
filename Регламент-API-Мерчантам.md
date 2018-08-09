@@ -22,6 +22,12 @@
 
 ### ПРИНЦИПЫ ВЗАИМОДЕЙСТВИЯ МЕЖДУ МАГАЗИНОМ И ALLPAY
 
+<img src="http://www.plantuml.com/plantuml/png/fLRDRjDS4DtVfxWA6v2816B7egh40u0e4ciN34LAupHsXDWr2J-WL8s0HIN43uWNCAbDdDXnNc7k6trdharxtTXotK-jvDwnPywSEJDpk-rwLjyRx7U4zSHp-fA-K4mHXRHI8o7CKtkBFgf3yjMOvXIgGtbNqZVowIy-ICY7QIHfHRwa9HufhMcfnhAb_uhXDg98ZTHHIuXYdFPMYxx2_vHy629QIHnXL-zW02xvBOOwmMaDlrGDCvZpm831nt11edEsntWJqaA8hkFPil_Y-PuddMUo7kUQTJ2m17rcnZfWXFVZZ5earH3eRs3bxwVQ2d1zH4GVVD_2uVYcKAyfXJqntUT6_Y_jNNVFwJsq3mQswmaAA5PJQNKwFUiL0o7z5COr_8TgGhEykeoFdp_g0-V7kWYOPZ110Ivxh8x19kL3KgGcxEvJoTKGehOAPK9_nvlPUH81sw6yZrGYMXGIvZYw0SAoX3V4prW3uy7zdKTjiqnmBmcCUYGbWM7Sw0eXik1bX7wTAHT1DVZ5y3obY8Di9cdEGQttHjSPpcSjzadh5l1C6Dwv-3uN06eU2Pumi2t0XNcd69hMpMarGAKSrJvDoch8CMbULTEvbkCFhcVUfjoRmR_MACOf9zmWG3Lx74CjAJ-NQdJzpgtRDxAsrDsxOAqJS_Z8tnY__xyTY-sY9bAD0R-6rtizbuiBV6e1BY5q2KO3vHj6kzI0_KIu85k-ACZK69PSl-Q5fJHRuxf1a5hM7b799G3ZOtjtH-zuj-TqNVlATz690UXNtZaYxpBUAdprwIQWb1FdcwpP-iyAL5pxl6qlofAKbyFKYil0LzszWUiv-tQ_gXmPvDKucqJpGALgcrt2v7up1WLCXE_VXZJBLUVVcPheQplESwSbVB7d-UCyystaX_-v_WC0"
+     title="Диаграмма последовательности"
+     alt="Диаграмма последовательности">
+
+
+
 Обмен информацией происходит через браузер пользователя и веб-сервисы.
 
 Для обмена данными используется формат XML, для всех видов передаваемых сообщений определена [соответствующая схема XSD](https://github.com/allpaykz/webshop-service-examples/tree/master/webshop-integration-keypair/src/main/resources/xsd/1.0.0). Для безопасного обмена сообщениями все XML подписываются обеими сторонами. Подпись реализована по стандарту W3C описанными в `XSD` схеме [XmlDSig](https://www.w3.org/TR/xmldsig-core/).
