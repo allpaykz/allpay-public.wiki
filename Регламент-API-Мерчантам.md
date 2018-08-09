@@ -288,6 +288,11 @@
 
 <br />
 
+### STOPPEDHERE
+### https://github.com/allpaykz/documentation-beta/wiki
+### https://github.com/allpaykz/documentation-beta/wiki/%D0%9A%D1%80%D0%B0%D1%82%D0%BA%D0%BE%D0%B5-%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5
+### https://github.com/allpaykz/documentation
+
 1. `WSResp:InvoiceNumber` Номер заказа магазина. Может отсутствовать в случае ошибок в WebshopRequest полученном от магазина
 2. `WSResp:Transaction` Составное поле. Описывает транзакцию
  3. `WSResp:TransactionId` Номер транзакции в ПС Allpay. По этому номеру можно проверить статус транзакции в веб интерфейсе и проводить манипуляции через [веб сервис](https://github.com/allpaykz/documentation/tree/master/transaction-management-soap). Обязательное для заполнения
