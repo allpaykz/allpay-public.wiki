@@ -1,7 +1,7 @@
 ### Содержание
 
 1. [Введение. Список доступных интеграций](Home)
-2. [SOAP API](%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5-%D0%90%D0%9F%D0%98)
+2. [SOAP API](SOAP-API)
    1. [Терминальные операции](TerminalPayment)
       1. [Пополнение через терминал](TerminalPaymentCashIn)
       2. [Оплата по номеру терминала](TerminalPaymentPayForGoods)
