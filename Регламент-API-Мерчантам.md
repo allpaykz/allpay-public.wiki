@@ -11,13 +11,13 @@
 1. [СЦЕНАРИЙ ПЛАТЕЖА](#СЦЕНАРИЙ-ПЛАТЕЖА)
 1. [ТЕХНИЧЕСКИЕ ДЕТАЛИ ВЗАИМОДЕЙСТВИЯ](#ТЕХНИЧЕСКИЕ-ДЕТАЛИ-ВЗАИМОДЕЙСТВИЯ)
 1. [ОПИСАНИЕ ФОРМАТА СООБЩЕНИЙ](#ОПИСАНИЕ-ФОРМАТА-СООБЩЕНИЙ)
-   2. [WesbshopRequest](#webshoprequest)
-   2. [WebshopResponse](#webshopresponse)
-   2. [WebshopCustomerResponse](#webshopcustomerresponse)
+    2. [WesbshopRequest](#webshoprequest)
+    2. [WebshopResponse](#webshopresponse)
+    2. [WebshopCustomerResponse](#webshopcustomerresponse)
 2. [ИСПОЛЬЗОВАНИЕ ТЕСТОВОЙ СИСТЕМЫ ALLPAY](#ИСПОЛЬЗОВАНИЕ-ТЕСТВОЙ-СИСТЕМЫ-ALLPAY)
 2. [ПРИМЕРЫ ДЕМО РЕАЛИЗАЦИЙ](#ПРИМЕРЫ-РЕАЛИЗАЦИЙ)
-   3. [НА ЯЗЫКЕ JAVA](#РЕАЛИЗАЦИЯ-НА-ЯЗЫКЕ-java)
-   3. [НА ЯЗЫКЕ PHP](#РЕАЛИЗАЦИЯ-НА-ЯЗЫКЕ-php)
+    3. [НА ЯЗЫКЕ JAVA](#РЕАЛИЗАЦИЯ-НА-ЯЗЫКЕ-java)
+    3. [НА ЯЗЫКЕ PHP](#РЕАЛИЗАЦИЯ-НА-ЯЗЫКЕ-php)
 
 
 ### ПРИНЦИПЫ ВЗАИМОДЕЙСТВИЯ МЕЖДУ МАГАЗИНОМ И ALLPAY
