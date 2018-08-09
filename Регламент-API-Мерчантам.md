@@ -297,6 +297,55 @@
 
 #### WebshopCustomerResponse
 
+<details>
+ <summary>Пример XML завершенного платежа</summary>
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<WSCResp:WebShopCustomerResponse xsi:schemaLocation="http://allpay.kz/xsd/1.0.0/WebShopCustomerResponse.xsd"
+                                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                                 xmlns:WSCResp="http://allpay.kz/xsd/1.0.0/WebShopCustomerResponse.xsd">
+    <WSCResp:Status>DONE</WSCResp:Status>
+    <WSCResp:Reason></WSCResp:Reason>
+</WSCResp:WebShopCustomerResponse>
+```
+
+</details>
+<br />
+
+<details>
+ <summary>Пример XML отклоненного платежа</summary>
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<WSCResp:WebShopCustomerResponse xsi:schemaLocation="http://allpay.kz/xsd/1.0.0/WebShopCustomerResponse.xsd"
+                                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                                 xmlns:WSCResp="http://allpay.kz/xsd/1.0.0/WebShopCustomerResponse.xsd">
+    <WSCResp:Status>FAIL</WSCResp:Status>
+    <WSCResp:Reason>Unknown error</WSCResp:Reason>
+</WSCResp:WebShopCustomerResponse>
+```
+
+</details>
+<br />
+
+
+<details>
+ <summary>Пример XML платежа в ожидании</summary>
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<WSCResp:WebShopCustomerResponse xsi:schemaLocation="http://allpay.kz/xsd/1.0.0/WebShopCustomerResponse.xsd"
+                                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                                 xmlns:WSCResp="http://allpay.kz/xsd/1.0.0/WebShopCustomerResponse.xsd">
+    <WSCResp:Status>PENDING</WSCResp:Status>
+    <WSCResp:Reason></WSCResp:Reason>
+</WSCResp:WebShopCustomerResponse>
+```
+
+</details>
+<br />
+
 Пример XML приведён в файле WebShopCustomerResponse.xml.
 
 1. `WSCResp:Status` Статус платежа на интегрирующейся стороне. Значения смотрите в таблице. Обязательное для заполнения
