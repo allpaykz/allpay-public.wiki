@@ -374,14 +374,12 @@
 
 ##### РЕАЛИЗАЦИЯ НА ЯЗЫКЕ JAVA
 
-Исходный код проекта [здесь](https://github.com/allpaykz/webshop-service-examples/tree/master/webshop-integration-demo). Для запуска проекта нужно склонировать репозиторий:
-
-    $ git clone https://github.com/allpaykz/webshop-service-examples
+Исходный код проекта [здесь](https://github.com/allpaykz/allpay-public/tree/develop/webshop-integration/webshop-integration-demo).
 
 Для сборки проекта используется `maven 3`. Сборку нужно запускать с профилем `demo_for_github` командой `mvn clean install -P demo_for_github`
 
-После успешной сборки проекта появится `war` файл `webshop-service-examples/webshop-integration-demo/target/webshop-integration-rest.war`.
+После успешной сборки проекта появится `war` файл `target/webshop-integration-rest.war`.
 
 ##### РЕАЛИЗАЦИЯ НА ЯЗЫКЕ PHP
 
-Исходный код проекта и описание [здесь](https://github.com/allpaykz/webshop_integration)
+Исходный код проекта и описание [здесь](https://github.com/allpaykz/allpay-public/tree/develop/webshop-integration/webshop-integration-php-demo)
