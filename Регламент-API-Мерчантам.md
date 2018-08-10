@@ -370,12 +370,6 @@
 
 ### ПРИМЕРЫ РЕАЛИЗАЦИЙ
 
-Исходный код демо проектов находится [здесь](https://github.com/allpaykz/allpay-public/tree/develop/webshop-integration)
-
-##### РЕАЛИЗАЦИЯ НА ЯЗЫКЕ JAVA
-
-Исходный код проекта [здесь](https://github.com/allpaykz/allpay-public/tree/develop/webshop-integration/webshop-integration-demo).
-
-##### РЕАЛИЗАЦИЯ НА ЯЗЫКЕ PHP
-
-Исходный код проекта и описание [здесь](https://github.com/allpaykz/allpay-public/tree/develop/webshop-integration/webshop-integration-php-demo)
+ - Исходный код демо проектов находится [здесь](https://github.com/allpaykz/allpay-public/tree/develop/webshop-integration)
+ - Реализация на java [здесь](https://github.com/allpaykz/allpay-public/tree/develop/webshop-integration/webshop-integration-demo).
+ - Реализация на языке php и описание [здесь](https://github.com/allpaykz/allpay-public/tree/develop/webshop-integration/webshop-integration-php-demo)
