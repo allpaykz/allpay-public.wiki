@@ -21,7 +21,30 @@ QY4BT2IWCnLIwyVm34hBmHIASkBPaT3P27k/USW0KCKTXzPAAbZn8ScgxT8QUaem8KNlp/J/kbU7
 ZlF+MGq0SbhcNZl6fpY=</SignatureValue></Signature></soap:Header><soap:Body><ns2:createCashInTransaction xmlns:ns2="http://www.allpay.kz/mfs/soap/TransactionManagement/1.1"><CashInRequest><header><lang>ru</lang><timestamp>2018-08-10T19:04:11.385+06:00</timestamp><requester>10124213</requester></header><toUserName>77072734954</toUserName><amount>10</amount><GUID>fa495ffa-4825-485e-9b14-a04c6d8315d2</GUID></CashInRequest></ns2:createCashInTransaction></soap:Body></soap:Envelope>
 ```
 
-Отформатируем для удобства чтения(но после подписи и до отправки на сервер allpay лучше не форматировать, так как это может сломать подпись. Форматирование добавлено сюда для наглядности):
+Отформатируем для удобства чтения обе xml(но после подписи и до отправки на сервер allpay лучше не форматировать, так как это может сломать подпись. Форматирование добавлено сюда для наглядности):
+
+До подписи:
+```xml
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+    <soap:Body>
+        <ns2:createCashInTransaction xmlns:ns2="http://www.allpay.kz/mfs/soap/TransactionManagement/1.1">
+            <CashInRequest>
+                <header>
+                    <lang>ru</lang>
+                    <timestamp>2018-08-10T19:04:11.385+06:00</timestamp>
+                    <requester>10124213</requester>
+                </header>
+                <toUserName>77072734954</toUserName>
+                <amount>10</amount>
+                <GUID>fa495ffa-4825-485e-9b14-a04c6d8315d2</GUID>
+            </CashInRequest>
+        </ns2:createCashInTransaction>
+    </soap:Body>
+</soap:Envelope>
+```
+
+После подписи
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
@@ -60,3 +83,7 @@ ZlF+MGq0SbhcNZl6fpY=</SignatureValue></Signature></soap:Header><soap:Body><ns2:c
     </soap:Body>
 </soap:Envelope>
 ```
+
+Таким образом шаги, которые необходимо произвести для подписи:
+1. Добавить "/Envelope/Header/certificateNumber" тэг, где его контент представляет номер сертификата(Содержится в названии архива который можно скачать с сайта allpay).
+2. TODO
