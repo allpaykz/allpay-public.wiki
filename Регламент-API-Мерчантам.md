@@ -374,6 +374,6 @@
 
 ### Реализация подписи
 
-Для платформ для которых не сущетствует нативной библиотеки для подписи подпись будет необходимо реализовать самостоятельно. [Здесь](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-demo/src/main/java/kz/allpay/mfs/restejb/TestWebshopServices.java#L122) находится точка входа для подписи. Этот вызов ведет [сюда](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/java/kz/allpay/mfs/webshop/signature/SignatureUtils.java#L64) и сорсы данного класса можно взять за основу при реализации.
+Для платформ для которых не сущетствует нативной библиотеки для подписи, подпись будет необходимо реализовать самостоятельно. [Здесь](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-demo/src/main/java/kz/allpay/mfs/restejb/TestWebshopServices.java#L122) находится точка входа для подписи. Этот вызов ведет [сюда](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/java/kz/allpay/mfs/webshop/signature/SignatureUtils.java#L64) и сорсы данного класса(SignatureUtils) можно взять за основу при реализации.
 
 
