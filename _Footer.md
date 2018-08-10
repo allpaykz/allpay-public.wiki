@@ -1,0 +1,1 @@
+![](https://allpay.kz/images/logo.png)
