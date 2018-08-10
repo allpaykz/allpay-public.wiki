@@ -371,3 +371,9 @@
  - Исходный код демо проектов находится [здесь](https://github.com/allpaykz/allpay-public/tree/develop/webshop-integration)
  - Реализация на java [здесь](https://github.com/allpaykz/allpay-public/tree/develop/webshop-integration/webshop-integration-demo).
  - Реализация на языке php и описание [здесь](https://github.com/allpaykz/allpay-public/tree/develop/webshop-integration/webshop-integration-php-demo)
+
+### Реализация подписи для платформ для которых не сущетствует нативной библиотеки для подписи
+
+Пример подписи в демо-проекте. [Здесь](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-demo/src/main/java/kz/allpay/mfs/restejb/TestWebshopServices.java#L122) находится точка входа для подписи. Этот вызов ведет [сюда](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/java/kz/allpay/mfs/webshop/signature/SignatureUtils.java#L64) и, если для вашего языка не существует нативной библиотеки код из этого проекта можно брать за основу.
+
+
