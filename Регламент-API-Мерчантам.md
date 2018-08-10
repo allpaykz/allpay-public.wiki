@@ -370,7 +370,7 @@
 
 ### ПРИМЕРЫ РЕАЛИЗАЦИЙ
 
-Исходный код демо проектов находится [здесь](https://github.com/allpaykz/webshop-service-examples)
+Исходный код демо проектов находится [здесь](https://github.com/allpaykz/allpay-public/tree/develop/webshop-integration)
 
 ##### РЕАЛИЗАЦИЯ НА ЯЗЫКЕ JAVA
 
