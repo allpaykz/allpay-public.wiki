@@ -4,8 +4,8 @@ API на доступ к системе агентам и мерчантам п�
 
 ### Использования API на джава
 
-Пример АПИ, который можно использовать, можно найти здесь: [создания клиента](https://github.com/allpaykz/allpay-public/blob/develop/allpay-public-soap/allpay-public-soap-demo/src/main/java/kz/allpay/soap/demo/CashInServlet.java#L77) и [вызов](https://github.com/allpaykz/allpay-public/blob/develop/allpay-public-soap/allpay-public-soap-demo/src/main/java/kz/allpay/soap/demo/CashInServlet.java#L96)
-Сама логика добавления метаинформации и подписи находится [здесь](https://github.com/allpaykz/allpay-public/blob/develop/allpay-public-soap/allpay-public-soap-common/src/main/java/kz/allpay/mfs/ws/soap/handlers/SecuritySoapHandlerClient.java)
+Пример АПИ, который можно использовать, можно найти здесь: [создания клиента](https://github.com/allpaykz/allpay-public/blob/246a0a7975821a1ab5a51056239b6310aea6746b/allpay-public-soap/allpay-public-soap-demo/src/main/java/kz/allpay/soap/demo/CashInServlet.java#L77) и [вызов](https://github.com/allpaykz/allpay-public/blob/develop/allpay-public-soap/allpay-public-soap-demo/src/main/java/kz/allpay/soap/demo/CashInServlet.java#L96)
+Сама логика добавления метаинформации и подписи находится [здесь](https://github.com/allpaykz/allpay-public/blob/246a0a7975821a1ab5a51056239b6310aea6746b/allpay-public-soap/allpay-public-soap-common/src/main/java/kz/allpay/mfs/ws/soap/handlers/SecuritySoapHandlerClient.java) и [здесь](https://github.com/allpaykz/allpay-public/blob/246a0a7975821a1ab5a51056239b6310aea6746b/webshop-integration/webshop-integration-keypair/src/main/java/kz/allpay/mfs/webshop/signature/SignatureUtils.java#L70)
 
 ### Реализация подписи на других языках
 
@@ -86,4 +86,6 @@ ZlF+MGq0SbhcNZl6fpY=</SignatureValue></Signature></soap:Header><soap:Body><ns2:c
 
 Таким образом шаги, которые необходимо произвести для подписи:
 1. Добавить "/Envelope/Header/certificateNumber" тэг, где его контент представляет номер сертификата(Содержится в названии архива который можно скачать с сайта allpay).
-2. TODO
+2. Провести [каноникализацию](https://github.com/allpaykz/allpay-public/blob/246a0a7975821a1ab5a51056239b6310aea6746b/webshop-integration/webshop-integration-keypair/src/main/java/kz/allpay/mfs/webshop/signature/SignatureUtils.java#L276) полученного сообщения используя  метод "XML-SEC Rec for exclusive canonicalization with comments"
+3. Подписать полученное сообщение по следующему [примеру](https://github.com/allpaykz/allpay-public/blob/246a0a7975821a1ab5a51056239b6310aea6746b/webshop-integration/webshop-integration-keypair/src/main/java/kz/allpay/mfs/webshop/signature/SignatureUtils.java#L70). А именно подписать весь документ используюя RSA_SHA1, канноникализацию использовать - exclusive with comments
+4. Поместить подпись в "/Envelope/Header" чтобы получилось как в вышеприведенном примере.
