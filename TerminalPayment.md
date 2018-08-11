@@ -1,3 +1,7 @@
+<img src="http://www.plantuml.com/plantuml/uml/jL913j9G4Dt_Kqnmemdq02xS234cYYoyG8CeHW9gSE6EWbgJnc3Sgy4JV92lLTfoXJStSYOVKejAPD7DNxm_yzwyDzF02Yb7F8T31ajuZwzmo0MmL_61asiDQjsWS3Hw6hwawzGV3lfF2DzXiUSP2exCuQybPV_1Ld8KWcxWU6xCfLF8MvrXF9aEwFdZHyCfJHuUwww4prw41XzXEKQA75RLH1XhQRDOwmZuoGlYkGB8bLE0DrATci7u0IdlvGQrkhJN96s05P45HzJhTDktkxVgDHq4mP-UUFcxTvqdmSQ78cCiWzeTdnyOdwfx4J4_EmgHYrKKDZ1OIP73LYL4pXVnAwHYCaAgsIWiBKcJi17CaNGwgFNNycwbD1FhpcWTTaW5idxfvCF53u6SKgWUyJkHAiHtGSXG83i683uhuNXB1j-mzQUsLxr3B3CF8zTD_Ftar7Y5anE2BGCtGh2JPctodFpsB6EvqbhF3PzzAXoNvqGSQsh_p03EV-ruSLXkKTS1thntjtUdSx_J3inP5rzE0poDkZIdlDZ32LWP_1S0"
+     title="Диаграмма последовательности"
+     alt="Диаграмма последовательности">
+
 ### Общие принципы метода оплаты при терминальных операциях
 
 При получении первого запроса на пей будет возвращен PENDING. Этот статус означает что все еще необходимо провести все необходимые бизнес-валидации, подготовив транзакцию и заблокировав деньги на счету отправителя.
