@@ -138,3 +138,5 @@
    </soap:Body>
 </soap:Envelope>
 ```
+
+xsd можно найти [здесь](https://github.com/allpaykz/allpay-public/tree/develop/allpay-public-soap/allpay-public-soap-common/src/main/resources/xsds/v1_0)
