@@ -9,6 +9,8 @@
 * номер телефона клиента (техническое имя поля: fromUserName);
 * сумма (техническое имя поля: amount).
 
+Поле amount является необязательным. Если amount передан, то эта сумма используется при валидации, в противном случае используется минимальная сумма.
+
 Пример запроса:
 ```
 <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns="http://www.allpay.kz/mfs/soap/CashOutTransactionManagement/1.1">
