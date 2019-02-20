@@ -64,22 +64,22 @@
 При оплате данным АПИ, основной сценарий остается без изменений.
 
 Передаваемые параметры такие же как в пункте 2. Технические названия:
-* fullPhoneNumber (№ мобильного телефона плательщика)
-* lang (Язык (необ., по дефолту будет ru))
-* amount (Сумма платежа)
-* terminal (ИД терминала Мерчанта)
-* comment (Назначение платежа, если комментария нет, отправлять 'no')
-* rrn (Rrn транзакции)
+* _fullPhoneNumber_ (№ мобильного телефона плательщика)
+* _lang_ (Язык (необ., по дефолту будет ru))
+* _amount_ (Сумма платежа)
+* _terminal_ (ИД терминала Мерчанта)
+* _comment_ (Назначение платежа, если комментария нет, отправлять 'no')
+* _rrn_ (Rrn транзакции)
 
 ### Примеры запроса и ответов:
 
-Запрос через curl:
-`
-curl -X POST --header 'Content-Type: application/x-www-form-uication/json' --header 'X-AP-INT-CertificateNumber: 1361' --header 'Authorization: Basic dXNlcjE6cGFzczE=' --header 'X-AP-INT-RequesterLoginName: 76741072' -d 'fullPhoneNumber=70000003005&amount=36&terminal=0077700&comment=test&rrn=test-00110' 'http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdMain?'
-`
+Запрос через _curl_:
+```
+curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=utf-8' --header 'X-AP-INT-CertificateNumber: 1361' --header 'Authorization: Basic dXNlcjE6cGFzczE=' --header 'X-AP-INT-RequesterLoginName: 76741072' -d 'fullPhoneNumber=70000003005&amount=36&terminal=0077700&comment=test&rrn=test-00110' 'http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdMain?'
+```
 
-Ответ 1:
-`
+Ответ 1 (положительный):
+```
 {
     "status":"PENDING",
     "userMessage":null,
@@ -87,11 +87,23 @@ curl -X POST --header 'Content-Type: application/x-www-form-uication/json' --hea
     "hashStack":null,
     "throughPayPendingResult":null
 }
-`
-Запрос **необходимо повторить**, т.к. throughPayPendingResult=null и статус равен "Pending". 
+```
+
+Ответ 1 (отрицательный):
+```
+{
+    "developerMessage":
+        "cy.com.netinfo.netteller.exception.integrationrestapi.IntegrationApiAuthorizationException",
+    "userMessage":"АПИ интеграции: ошибка авторизации",
+    "error":"certificate 1361 was not found",
+    "errorDescription":""
+}
+```
+
+Запрос **необходимо повторить**, т.к. throughPayPendingResult=null и статус равен "Pending". Запрос повторяется до тех пор пока throughPayPendingResult не будет равно null, или запрос не отклонится из-за невозможности создания транзакции. В случае отклонения status будет равен DECLINED.
 
 Ответ 2 (положительный):
-`
+```
 {
     "status":"PENDING", 
     "userMessage":null, 
@@ -103,7 +115,7 @@ curl -X POST --header 'Content-Type: application/x-www-form-uication/json' --hea
             "template":"default_mobile.xsl", 
             "email":null, 
             "backLink":"backLink", 
-            "postLink":"http://192.168.1.159:8080/mfs/webresources/throughPayTransactionManagement/confirm-cashin-main", 
+            "postLink":"http://beta.allpay.kz/mfs/webresources/throughPayTransactionManagement/confirm-cashin-main", 
             "failureBackLink":
             "fbl", "language":null, 
             "signed_Order_B64": "PGRvY3VtZW50PjxtZXJjaGFudCBjZXJ0X2lkPSIwMEMxODJCMTg5IiBuYW1lPSJhbGxwYXkiPjxvcmRlciBvcmRlcl9pZD0iNzAwNjI1MiIgYW1vdW50PSIzNiw5NiIgY3VycmVuY3k9IjM5OCIgb3JkZXJ0aW1lPSIyMC4wMi4xOSAxNi4zOS4yNyI+PGRlcGFydG1lbnQgbWVyY2hhbnRfaWQ9IjkyMDYxMTAxIiBhbW91bnQ9IjM2LDk2IiBhYm9uZW50X2lkPSI3MDAwMDAwMzAwNSIvPjwvb3JkZXI+PC9tZXJjaGFudD48bWVyY2hhbnRfc2lnbiB0eXBlPSJSU0EiPkdMZXF0RHhlaWNGQ0FZTmZUQlJ5Z1ZkQjlIeXhCbzF3RzRISWZNQ0d0RGdUeDR5UFREMStmb1E0L0x6SmRqNWhMdDd3cUx6TG1nWjJWQUxOM0h6eW5BPT08L21lcmNoYW50X3NpZ24+PC9kb2N1bWVudD4="
@@ -113,9 +125,9 @@ curl -X POST --header 'Content-Type: application/x-www-form-uication/json' --hea
         "epayOrderId":"7006252"
     }
 }
-`
+```
 Ответ 2 (отрицательный):
-`
+```
 {
     "status":"DECLINED",
     "userMessage":"javax.ejb.EJBTransactionRolledbackException",
@@ -123,7 +135,7 @@ curl -X POST --header 'Content-Type: application/x-www-form-uication/json' --hea
     "hashStack":"31296f3a36fbc5c8",
     "throughPayPendingResult":null
 }
-`
+```
 Значит произошла ошибка при валидации транзакции, несоответствие лимитов или тарифов.
 
 При получении положительного ответа необходимо перейти на страницу epay по ссылке epayUrl, передавая POST-запросом данные из epayAuthRequest.
@@ -144,11 +156,12 @@ curl -X POST --header 'Content-Type: application/x-www-form-uication/json' --hea
 ### Примеры запроса и ответов:
 
 Запрос:
-`
-curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=utf-8' --header 'Accept: application/json' --header 'X-AP-INT-CertificateNumber: 1361' --header 'Authorization: Basic dXNlcjE6cGFzczE=' --header 'X-AP-INT-RequesterLoginName: 76741072' -d 'fullPhoneNumber=70000003005&amount=36&terminal=0077700&comment=test&rrn=test-001347&cardId=900000016060' 'http://192.168.1.159:8080/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard?lang=ru'
-`
+```
+curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=utf-8' --header 'Accept: application/json' --header 'X-AP-INT-CertificateNumber: 1361' --header 'Authorization: Basic dXNlcjE6cGFzczE=' --header 'X-AP-INT-RequesterLoginName: 76741072' -d 'fullPhoneNumber=70000003005&amount=36&terminal=0077700&comment=test&rrn=test-001347&cardId=900000016060' 'http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard?lang=ru'
+```
+
 Ответ 1:
-`
+```
 {
     "status":"PENDING",
     "userMessage":null,
@@ -156,17 +169,45 @@ curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=
     "hashStack":null,
     "throughPayPendingResult":null
 }
-`
+```
+
+Запрос **необходимо повторить**, т.к. throughPayPendingResult=null и статус равен "Pending". Запрос повторяется до тех пор пока throughPayPendingResult не будет равно null, или запрос не отклонится из-за невозможности создания транзакции. В случае отклонения status будет равен DECLINED.
 
 Ответ 2 (положительный):
-`
-{"status":"PENDING","userMessage":null,"developerMessage":null,"hashStack":null,"throughPayPendingResult":{"shouldRedirect":true,"epayAuthRequest":{"template":"default_mobile.xsl","email":null,"backLink":"backLink","postLink":"http://192.168.1.159:8080/mfs/webresources/throughPayTransactionManagement/confirm-cashin-savedcard","failureBackLink":"fbl","language":null,"signed_Order_B64":"PGRvY3VtZW50PjxtZXJjaGFudCBjZXJ0X2lkPSIwMEMxODJCMTg5IiBuYW1lPSJhbGxwYXkiPjxvcmRlciBvcmRlcl9pZD0iNzAwNjI5NyIgYW1vdW50PSIzNiw5NiIgY3VycmVuY3k9IjM5OCIgb3JkZXJ0aW1lPSIyMC4wMi4xOSAxNy4zOS4zMSI+PGRlcGFydG1lbnQgYW1vdW50PSIzNiw5NiIgYWJvbmVudF9pZD0iNzAwMDAwMDMwMDUiIG1haW49IjkyMDYxMTAxIiBiZW5lZj0iOTIwNjExMDEiIGNhcmRfaWQ9IjkwMDAwMDAxNjA2MCIvPjwvb3JkZXI+PC9tZXJjaGFudD48bWVyY2hhbnRfc2lnbiB0eXBlPSJSU0EiPnNBWmRhUlEyZVN3aHZLMXZtdTFxcDNobCtHMm9PdGRYOWgxelBwTTJwM2pMQSszR1hweU96VmFXOWRNM3RWYzJVQkx2V2N2ajBUbFNrTzhvQ1BhMGFRPT08L21lcmNoYW50X3NpZ24+PC9kb2N1bWVudD4="},"epayUrl":"https://testpay.kkb.kz/jsp/payment/logon.jsp","relativeConfirmPath":"throughPayTransactionManagement/confirm-cashin-savedcard","epayOrderId":"7006297"}}
-`
+```
+{
+    "status":"PENDING","userMessage":null,
+    "developerMessage":null,
+    "hashStack":null,
+    "throughPayPendingResult":{
+        "shouldRedirect":true,
+        "epayAuthRequest":{
+            "template":"default_mobile.xsl",
+            "email":null,
+            "backLink":"backLink",
+            "postLink":"http://beta.allpay.kz/mfs/webresources/throughPayTransactionManagement/confirm-cashin-savedcard",
+            "failureBackLink":"fbl",
+            "language":null, 
+            "signed_Order_B64":
+"PGRvY3VtZW50PjxtZXJjaGFudCBjZXJ0X2lkPSIwMEMxODJCMTg5IiBuYW1lPSJhbGxwYXkiPjxvcmRlciBvcmRlcl9pZD0iNzAwNjI5NyIgYW1vdW50PSIzNiw5NiIgY3VycmVuY3k9IjM5OCIgb3JkZXJ0aW1lPSIyMC4wMi4xOSAxNy4zOS4zMSI+PGRlcGFydG1lbnQgYW1vdW50PSIzNiw5NiIgYWJvbmVudF9pZD0iNzAwMDAwMDMwMDUiIG1haW49IjkyMDYxMTAxIiBiZW5lZj0iOTIwNjExMDEiIGNhcmRfaWQ9IjkwMDAwMDAxNjA2MCIvPjwvb3JkZXI+PC9tZXJjaGFudD48bWVyY2hhbnRfc2lnbiB0eXBlPSJSU0EiPnNBWmRhUlEyZVN3aHZLMXZtdTFxcDNobCtHMm9PdGRYOWgxelBwTTJwM2pMQSszR1hweU96VmFXOWRNM3RWYzJVQkx2V2N2ajBUbFNrTzhvQ1BhMGFRPT08L21lcmNoYW50X3NpZ24+PC9kb2N1bWVudD4="
+        },
+        "epayUrl":"https://testpay.kkb.kz/jsp/payment/logon.jsp",
+        "relativeConfirmPath":"throughPayTransactionManagement/confirm-cashin-savedcard",
+        "epayOrderId":"7006297"
+    }
+}
+```
 
 Ответ 2 (отрицательный):
-`
-{"status":"DECLINED","userMessage":"Не удалось получить список карт абонента : unknown","developerMessage":"cy.com.netinfo.netteller.exception.epay.EpayCardListExtractionException","hashStack":"48851ebd0569f66b","throughPayPendingResult":null}
-`
+```
+{
+    "status":"DECLINED",
+    "userMessage":"Не удалось получить список карт абонента : unknown",
+    "developerMessage":"cy.com.netinfo.netteller.exception.epay.EpayCardListExtractionException",
+    "hashStack":"48851ebd0569f66b",
+    "throughPayPendingResult":null
+}
+```
 
 ### API с SAVED_CARD_NO3DSECURE-методом для вызова в пункте 2(Основной бизнес сценарий)
 
@@ -180,3 +221,48 @@ curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=
 * comment (Назначение платежа, если комментария нет, отправлять 'no')
 * rrn (Rrn транзакции)
 * cardId (специальный номер для карточки в системе epay)
+
+### Примеры запроса и ответов:
+
+Запрос:
+```
+curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=utf-8' --header 'Accept: application/json' --header 'X-AP-INT-CertificateNumber: 1361' --header 'Authorization: Basic dXNlcjE6cGFzczE=' --header 'X-AP-INT-RequesterLoginName: 76741072' -d 'fullPhoneNumber=70000000029&amount=100&terminal=00700&comment=no&rrn=test-001351&cardId=900000015583' 'http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantId?lang=ru'
+```
+
+Ответ 1 (положительный):
+```
+{
+    "status":"PENDING",
+    "userMessage":null,
+    "developerMessage":null,
+    "hashStack":null,
+    "throughPayPendingResult":null
+}
+```
+
+Ответ 1 (отрицательный):
+```
+{
+    "developerMessage":"EpayCardNotFoundException",
+    "userMessage":"Карта пользователя 70000000029 не найдена",
+    "stackHash":"b6983176"
+}
+```
+
+Запрос **необходимо повторить**, т.к. throughPayPendingResult=null и статус равен "Pending". Запрос повторяется до тех пор пока throughPayPendingResult не будет равно null, или запрос не отклонится из-за невозможности создания транзакции. В случае отклонения status будет равен DECLINED.
+
+Ответ 2 (положительный):
+```
+{
+    "status":"PENDING","userMessage":null,
+    "developerMessage":null,
+    "hashStack":null,
+    "throughPayPendingResult":{
+        "shouldRedirect":false,
+        "epayAuthRequest":null,
+        "epayUrl":null,
+        "relativeConfirmPath":null,
+        "epayOrderId":"7006331"
+    }
+}
+```
