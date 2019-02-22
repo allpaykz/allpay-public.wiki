@@ -58,14 +58,16 @@
 1. X-AP-INT-CertificateNumber (порядковый номер сертификата мерчанта)
 2. Authorization (login pass pairs, закодированный в Base64 как login:pass)
 3. X-AP-INT-RequesterLoginName (логин мерчанта)
+4. Content-Type (header для обозначения типа данных, всегда передается со значением "application/x-www-form-urlencoded; charset=utf-8")
 
 #### 1. API с MAIN-методом для вызова в пункте 2(Основной бизнес сценарий)
 
-С техническим описанием АПИ можно также ознакомиться [здесь](http://beta.allpay.kz/mfs/dist/index.html#!/integrationApiThroughPayService/createTransactionForPayByMerchantIdMain)
+url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdMain
+url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdMain
 
 При оплате данным АПИ, основной сценарий остается без изменений.
 
-Передаваемые параметры такие же как в пункте 2. Технические названия:
+Передаваемые параметры такие же как в пункте 2. Технические названия полей:
 * _fullPhoneNumber_ (№ мобильного телефона плательщика)
 * _lang_ (Язык (необ., по дефолту будет ru))
 * _amount_ (Сумма платежа)
@@ -144,7 +146,8 @@ curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=
 
 #### 2. API с SAVED_CARD-методом для вызова в пункте 2(Основной бизнес сценарий)
 
-С техническим описанием АПИ можно также ознакомиться [здесь](http://beta.allpay.kz/mfs/dist/index.html#!/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard)
+url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard
+url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard
 
 Передаваемые параметры такие же как в пункте 2, только добавляется поле cardId. Технические названия:
 * fullPhoneNumber (№ мобильного телефона плательщика)
@@ -213,7 +216,8 @@ curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=
 
 #### 3. API с SAVED_CARD_NO3DSECURE-методом для вызова в пункте 2(Основной бизнес сценарий)
 
-С техническим описанием АПИ можно также ознакомиться [здесь](http://beta.allpay.kz/mfs/dist/index.html#!/integrationApiThroughPayService/createTransactionForPayByMerchantId)
+url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantId
+url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantId
 
 Передаваемые параметры такие же как в пункте 2, только добавляется поле cardId. Технические названия:
 * fullPhoneNumber (№ мобильного телефона плательщика)
@@ -269,4 +273,4 @@ curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=
 }
 ```
 
-Далее запросов в epay делать не нужно, поле shouldRedirect должно быть false при оплате по No3DSecure.
+Далее запросов в epay делать не нужно, поле shouldRedirect будет false при оплате по No3DSecure.
