@@ -266,3 +266,5 @@ curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=
     }
 }
 ```
+
+Далее запросов в epay делать не нужно, поле shouldRedirect должно быть false при оплате по No3DSecure.
