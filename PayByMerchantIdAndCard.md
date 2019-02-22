@@ -68,7 +68,9 @@ url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/
 
 При оплате данным АПИ, основной сценарий остается без изменений.
 
-Передаваемые параметры такие же как в пункте 2. Технические названия полей:
+Передаваемые параметры такие же как в пункте 2. 
+
+Технические названия полей:
 * _fullPhoneNumber_ (№ мобильного телефона плательщика)
 * _lang_ (Язык (необ., по дефолту будет ru))
 * _amount_ (Сумма платежа)
@@ -153,7 +155,9 @@ url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService
 
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard
 
-Передаваемые параметры такие же как в пункте 2, только добавляется поле cardId. Технические названия:
+Передаваемые параметры такие же как в пункте 2, только добавляется поле cardId. 
+
+Технические названия полей:
 * fullPhoneNumber (№ мобильного телефона плательщика)
 * lang (Язык (необ., по дефолту будет ru))
 * amount (Сумма платежа)
@@ -226,7 +230,9 @@ url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService
 
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantId
 
-Передаваемые параметры такие же как в пункте 2, только добавляется поле cardId. Технические названия:
+Передаваемые параметры такие же как в пункте 2, только добавляется поле cardId. 
+
+Технические названия полей:
 * fullPhoneNumber (№ мобильного телефона плательщика)
 * lang (Язык (необ., по дефолту будет ru))
 * amount (Сумма платежа)
