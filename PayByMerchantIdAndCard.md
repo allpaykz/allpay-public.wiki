@@ -63,6 +63,7 @@
 #### 1. API с MAIN-методом для вызова в пункте 2(Основной бизнес сценарий)
 
 url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdMain
+
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdMain
 
 При оплате данным АПИ, основной сценарий остается без изменений.
@@ -147,6 +148,7 @@ curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=
 #### 2. API с SAVED_CARD-методом для вызова в пункте 2(Основной бизнес сценарий)
 
 url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard
+
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard
 
 Передаваемые параметры такие же как в пункте 2, только добавляется поле cardId. Технические названия:
@@ -217,6 +219,7 @@ curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=
 #### 3. API с SAVED_CARD_NO3DSECURE-методом для вызова в пункте 2(Основной бизнес сценарий)
 
 url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantId
+
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantId
 
 Передаваемые параметры такие же как в пункте 2, только добавляется поле cardId. Технические названия:
