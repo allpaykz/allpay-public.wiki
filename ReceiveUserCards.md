@@ -22,11 +22,20 @@ prod:http://mfs.allpay.kz/mfs/webresources/integrationApiCardManagementService/g
 
 Запрос:
 ```
-curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' --header 'Accept: application/json' --header 'X-AP-INT-CertificateNumber: 1337' --header 'Authorization: Basic dXNlcjE6cGFzczE=' --header 'X-AP-INT-RequesterLoginName: 72222222221' -d 'fullPhoneNumber=77072734954' 'http://beta.allpay.kz/mfs/webresources/integrationApiCardManagementService/getUserCards?lang=ru'
+curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' --header 'Accept: application/json' --header 'X-AP-INT-CertificateNumber: 1361' --header 'Authorization: Basic dXNlcjE6cGFzczE=' --header 'X-AP-INT-RequesterLoginName: 76741072' -d 'fullPhoneNumber=77014203007' 'http://beta.allpay.kz/mfs/webresources/integrationApiCardManagementService/getUserCards?lang=ru'
 ```
 
 Ответ (положительный):
-
+```
+{
+  "cards":[
+    {
+      "cardID":"900000015894",
+      "cardMask":"444444-xx-xxxx-4444"
+    }
+  ]
+ }
+```
 
 Ответ (отрицательный):
 ```
