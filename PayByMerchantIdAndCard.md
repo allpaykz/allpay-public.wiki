@@ -182,7 +182,7 @@ CardId можно получить через АПИ предоставлени�
 curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=utf-8' --header 'Accept: application/json' --header 'X-AP-INT-CertificateNumber: 1361' --header 'Authorization: Basic dXNlcjE6cGFzczE=' --header 'X-AP-INT-RequesterLoginName: 76741072' -d 'fullPhoneNumber=70000003005&amount=36&terminal=0077700&comment=test&rrn=test-001347&cardId=900000016060' 'http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard?lang=ru'
 ```
 
-Ответ 1:
+Ответ 1 (положительный):
 ```
 {
     "status":"PENDING",
@@ -191,6 +191,15 @@ curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=
     "hashStack":null,
     "throughPayPendingResult":null
 }
+```
+
+Ответ 1 (отрицательный):
+```
+{
+    "developerMessage":"cy.com.netinfo.netteller.exception.integrationrestapi.IntegrationApiAuthorizationException",
+    "userMessage":"АПИ интеграции: ошибка авторизации",
+    "error":"certificate 1361 was not found",
+    "errorDescription":""}
 ```
 
 Запрос **необходимо повторить**, т.к. throughPayPendingResult=null и статус равен "Pending". Запрос повторяется до тех пор пока throughPayPendingResult не будет равно null, или запрос не отклонится из-за невозможности создания транзакции. В случае отклонения status будет равен DECLINED. При повторном запросе все данные должны остаться неизменными, включая rrn.
