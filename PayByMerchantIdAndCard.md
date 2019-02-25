@@ -162,6 +162,7 @@ url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard
 
 Передаваемые параметры такие же как в пункте 2, только добавляется поле cardId. 
+CardId можно получить через АПИ предоставления сохраненных карточек. Ознакомиться с АПИ можно [здесь](https://github.com/allpaykz/allpay-public/wiki/ReceiveUserCards)
 
 Технические названия полей:
 * fullPhoneNumber (№ мобильного телефона плательщика)
@@ -236,7 +237,7 @@ url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService
 
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantId
 
-Передаваемые параметры такие же как в пункте 2, только добавляется поле cardId. 
+Передаваемые параметры такие же как в пункте 2, только добавляется поле cardId. CardId можно получить через АПИ предоставления сохраненных карточек. Ознакомиться с АПИ можно [здесь](https://github.com/allpaykz/allpay-public/wiki/ReceiveUserCards)
 
 Технические названия полей:
 * fullPhoneNumber (№ мобильного телефона плательщика)
