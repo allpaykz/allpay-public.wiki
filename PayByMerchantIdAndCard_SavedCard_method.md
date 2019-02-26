@@ -31,6 +31,31 @@ url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/
 2. [Удаление карты](https://github.com/allpaykz/allpay-public/wiki/DeleteUserCard)
 3. [Получение списка карт](https://github.com/allpaykz/allpay-public/wiki/ReceiveUserCards)
 
+Ответ АПИ содержит следующие поля:
+1. status (статус транзакции в системе Allpay: PENDING, COMPLETED, DECLINED)
+2. userMessage (сообщение пользователю, заполняется при возникновении ошибки)
+3. developerMessage (сообщение разработчику, заполняется при возникновении ошибки)
+4. hashStack (код ошибки, заполняется при возникновении ошибки)
+5. throughPayPendingResult (составное поле, содержит ответ от epay)
+   1. shouldRedirect (флаг переадресовки пользователя; если true, то нужно переадресовать на epayUrl, если false, то переадресовка не нужна)
+   2. epayAuthRequest (составное поле, информация по подписыванию запроса на переадресацию по epayUrl)
+      1. template (страница шаблон для заполнения информации по карточке)
+      2. email (почта)
+      3. backLink (ссылка для возвращения со страницы epay)
+      4. postLink (ссылка для epay, по которой отправляется ответ в систему Allpay) 
+      5. failureBackLink (ссылка для возвращение со страницы epay при отказе оплаты на странице epay)
+      6. language (язык)
+      7. signed_Order_B64 (подпись для запроса в систему epay)
+   3. epayUrl (ссылка, на которую нужно перейти из системы Мерчанта)
+   4. relativeConfirmPath (относительный путь ссылки для подтверждения оплаты из системы epay в систему Allpay)
+   5. epayOrderId (номер транзакции в системе epay)
+
+При возникновении ошибки, ответ системы Allpay содержит следующие поля:
+1. developerMessage (сообщение для разработчика)
+2. userMessage (сообщение для пользователя, если система Мерчанта(Вы) хотите держать пользователя в курсе ошибки)
+3. error (более развернутое сообщение об ошибке)
+4. errorDescription (описание ошибки)
+
 #### Примеры запроса и ответов:
 
 Запрос:
