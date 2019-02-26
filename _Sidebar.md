@@ -12,5 +12,6 @@
 3. [API для принятия оплат с помощью allpay](%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82-API-%D0%9C%D0%B5%D1%80%D1%87%D0%B0%D0%BD%D1%82%D0%B0%D0%BC)
 4. [Оплата Мерчанту через банковскую карту](PayByMerchantIdAndCard)
    1. [Оплата новой картой](PayByMerchantIdAndCard_Main_method)
-   2. [Получение сохраненных карточек](ReceiveUserCards)
+   2. [Оплата сохраненной картой](PayByMerchantIdAndCard_SavedCard_method)
+   3. [Получение сохраненных карточек](ReceiveUserCards)
 5. [О нас и как с нами связатьcя](%D0%9E-%D0%BD%D0%B0%D1%81)
