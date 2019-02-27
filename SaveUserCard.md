@@ -9,15 +9,20 @@ url beta: http://beta.allpay.kz/mfs/webresources/integrationApiCardManagementSer
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiCardManagementService/saveNewCard?lang=ru
 
 В хедере запроса(header) содержатся данные по сертификату мерчанта, которые берутся со страницы "Управление сертификатами":
-1. X-AP-INT-CertificateNumber (порядковый номер сертификата мерчанта)
-2. Authorization (login pass pairs, передается строка "Basic " с закодированным в Base64 login:pass)
-3. X-AP-INT-RequesterLoginName (логин мерчанта)
-4. Content-Type (header для обозначения типа данных, всегда передается со значением "application/x-www-form-urlencoded; charset=utf-8")
+
+||Название поля|Описание|
+|-|:----------:|:-------|
+|1| X-AP-INT-CertificateNumber | порядковый номер сертификата мерчанта|
+|2| Authorization | login pass pairs, передается строка "Basic " с закодированным в Base64 login:pass|
+|3| X-AP-INT-RequesterLoginName | логин мерчанта|
+|4| Content-Type | header для обозначения типа данных, всегда передается со значением "application/x-www-form-urlencoded; charset=utf-8"|
 
 Технические названия полей, которые передаются как POST-параметры:
 
-1. fullPhoneNumber (№ мобильного телефона плательщика)
-2. lang (Язык (необ., по дефолту будет ru))
+||Название поля|Описание|
+|-|:----------:|:-------|
+|1| fullPhoneNumber | номер мобильного телефона плательщика|
+|2| lang | язык, необязательное поле по дефолту будет ru|
 
 Ответ АПИ содержит следующие поля:
 1. shouldRedirect (флаг переадресовки пользователя; если true, то нужно переадресовать на epayUrl, если false, то переадресовка не нужна)
@@ -34,9 +39,12 @@ url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiCardManagementServ
 5. epayOrderId (номер транзакции в системе epay)
 
 При возникновении ошибки, ответ системы Allpay содержит следующие поля:
-1. developerMessage (сообщение для разработчика)
-2. userMessage (сообщение для пользователя, если система Мерчанта(Вы) хотите держать пользователя в курсе ошибки)
-3. stackHash (код ошибки)
+
+||Название поля|Описание|
+|-|:----------:|:-------|
+|1| developerMessage | сообщение для разработчика|
+|2| userMessage | сообщение для пользователя, если система Мерчанта(Вы) хотите держать пользователя в курсе ошибки|
+|3| stackHash | код ошибки|
 
 #### Примеры запроса и ответов:
 
