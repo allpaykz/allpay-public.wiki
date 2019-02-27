@@ -9,20 +9,25 @@ url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard
 
 В хедере запроса(header) содержатся данные по сертификату мерчанта, которые берутся со страницы "Управление сертификатами":
-1. X-AP-INT-CertificateNumber (порядковый номер сертификата мерчанта)
-2. Authorization (login pass pairs, передается строка "Basic " с закодированным в Base64 login:pass)
-3. X-AP-INT-RequesterLoginName (логин мерчанта)
-4. Content-Type (header для обозначения типа данных, всегда передается со значением "application/x-www-form-urlencoded; charset=utf-8")
+
+||Название поля|Описание|
+|-|:----------:|:-------|
+|1| X-AP-INT-CertificateNumber | порядковый номер сертификата мерчанта|
+|2| Authorization | login pass pairs, передается строка "Basic " с закодированным в Base64 login:pass|
+|3| X-AP-INT-RequesterLoginName | логин мерчанта|
+|4| Content-Type | header для обозначения типа данных, всегда передается со значением "application/x-www-form-urlencoded; charset=utf-8"|
 
 Технические названия полей, которые передаются как POST-параметры:
 
-1. fullPhoneNumber (№ мобильного телефона плательщика)
-2. lang (Язык (необ., по дефолту будет ru))
-3. amount (Сумма платежа)
-4. terminal (ИД терминала Мерчанта)
-5. comment (Назначение платежа, если комментария нет, отправлять 'no')
-6. rrn (Rrn транзакции)
-7. cardId (специальный номер для карточки в системе epay)
+||Название поля|Описание|
+|-|:----------:|:-------|
+|1| fullPhoneNumber | номер мобильного телефона плательщика|
+|2| lang | язык, необрьязательное поле по дефолту будет ru|
+|3| amount | Сумма платежа|
+|4| terminal | номер терминала Мерчанта|
+|5| comment | назначение платежа, если комментария нет, отправлять 'no'|
+|6| rrn | номер транзакции на стороне "Системы Мерчанта(Вы)"|
+|7| cardId | специальный номер для карточки в системе epay|
 
 Значение поля rrn должно быть обязательно уникальным для каждой отдельной транзакции. Если в запросе будет указан rrn старой завершенной транзакции, то вернется ответ завершенной транзакции.
 
@@ -51,10 +56,13 @@ url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/
    5. epayOrderId (номер транзакции в системе epay)
 
 При возникновении ошибки, ответ системы Allpay содержит следующие поля:
-1. developerMessage (сообщение для разработчика)
-2. userMessage (сообщение для пользователя, если система Мерчанта(Вы) хотите держать пользователя в курсе ошибки)
-3. error (более развернутое сообщение об ошибке)
-4. errorDescription (описание ошибки)
+
+||Название поля|Описание|
+|-|:----------:|:-------|
+|1| developerMessage | сообщение для разработчика|
+|2| userMessage | сообщение для пользователя, если система Мерчанта(Вы) хотите держать пользователя в курсе ошибки|
+|3| error | более развернутое сообщение об ошибке|
+|4| errorDescription | описание ошибки)|
 
 #### Примеры запроса и ответов:
 
