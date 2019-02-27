@@ -9,14 +9,24 @@ prod:http://mfs.allpay.kz/mfs/webresources/integrationApiCardManagementService/g
 
 В хедере(header) запроса содержатся данные по сертификату мерчанта, которые берутся со страницы "Управление сертификатами":
 
-1. X-AP-INT-CertificateNumber (порядковый номер сертификата мерчанта)
-2. Authorization (login pass pairs, закодированный в Base64 как login:pass)
-3. X-AP-INT-RequesterLoginName (логин мерчанта)
-4. Content-Type (header для обозначения типа данных, всегда передается со значением "application/x-www-form-urlencoded; charset=utf-8")
+||Название поля|Описание|
+|-|:----------:|:-------|
+|1| X-AP-INT-CertificateNumber | порядковый номер сертификата мерчанта|
+|2| Authorization | login pass pairs, передается строка "Basic " с закодированным в Base64 login:pass|
+|3| X-AP-INT-RequesterLoginName | логин мерчанта|
+|4| Content-Type | header для обозначения типа данных, всегда передается со значением "application/x-www-form-urlencoded; charset=utf-8"|
 
-АПИ передает один обязательный пост параметр, техническое название поля:
-1. _fullPhoneNumber_ (номер телефона пользователя в системе allpay)
-2. _lang_ (язык (необ., по дефолту будет ru))
+Технические названия полей, которые передаются как POST-параметры:
+
+||Название поля|Описание|
+|-|:----------:|:-------|
+|1| fullPhoneNumber | номер мобильного телефона плательщика|
+|2| lang | язык, необязательное поле по дефолту будет ru|
+
+Ответ АПИ содержит следующие поля:
+1. cards - массив привязанных карт
+   1. cardID - специальный номер карточки в системе epay, используется в последующих операциях с картой
+   2. cardMask - маска карты
 
 Примеры запроса и ответов:
 
