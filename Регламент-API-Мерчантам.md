@@ -356,8 +356,8 @@
 
 |Status  |Reason          |
 |--------|----------------|
-|DONE    |doesn't required|
-|PENDING |doesn't required|
+|DONE    |not required    |
+|PENDING |not required    |
 |FAIL    |required        |
 
 При отправке [WebShopResponse](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopResponse.xsd) интегрирующейся стороне, ПС ждет ответа в формате [WebShopCustomerResponse](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/resources/xsd/1.0.0/WebShopCustomerResponse.xsd). Описание смотрите [здесь](#webshopcustomerresponse)
