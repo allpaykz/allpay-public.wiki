@@ -1,6 +1,6 @@
 ### Описание взаимодействия для оплаты через терминалы - снятие
 
-Адрес на [бете](http://beta.allpay.kz/allpay-public-soap/CashOutTransactionManagementService?wsdl) и [боевая](http://mfs.allpay.kz/allpay-public-soap/CashOutTransactionManagementService?wsdl)
+Адрес на [бете](http://mfs.beta.allpay.kz/allpay-public-soap/CashOutTransactionManagementService?wsdl) и [боевая](http://mfs.allpay.kz/allpay-public-soap/CashOutTransactionManagementService?wsdl)
 
 #### 1.1 Пример запроса на проверку возможности проведения транзакции (checkCashOutThroughPayRequest)
 
