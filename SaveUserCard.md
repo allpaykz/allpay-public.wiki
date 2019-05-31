@@ -4,7 +4,7 @@
 
 Система Allpay позволяет производить оплату из "Системы Мерчанта(Вы)" с помощью сохраненной банковской карты. В системе Allpay хранится только специальный cardId для передачи в систему epay. Запрос на сохранение производится на url:
 
-url beta: http://beta.allpay.kz/mfs/webresources/integrationApiCardManagementService/saveNewCard?lang=ru
+url beta: http://mfs.beta.allpay.kz/mfs/webresources/integrationApiCardManagementService/saveNewCard?lang=ru
 
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiCardManagementService/saveNewCard?lang=ru
 
