@@ -4,7 +4,7 @@
 
 При оплате SAVEDCARD-методом пользователь видит уже заполненные поля по карточке, кроме CVC2/CVV2 при переходе на страницу epay. Запрос осуществляется на следующие url:
 
-url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard
+url beta: http://mfs.beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard
 
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdSavedCard
 
