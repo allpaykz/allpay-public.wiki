@@ -4,9 +4,9 @@
 
 Система Allpay позволяет производить оплату из "Системы Мерчанта(Вы)" с помощью сохраненной банковской карты. В системе Allpay хранится только специальный cardId для передачи в систему epay. Для удаления привязки карты в системе Allpay производится запрос на удаление по url:
 
-url beta: http://beta.allpay.kz/mfs/webresources/integrationApiCardManagementService/deleteSavedCard
+url beta: http://mfs.beta.allpay.kz/mfs/webresources/integrationApiCardManagementService/deleteSavedCard
 
-url prod: http://beta.allpay.kz/mfs/webresources/integrationApiCardManagementService/deleteSavedCard
+url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiCardManagementService/deleteSavedCard
 
 В хедере запроса(header) содержатся данные по сертификату мерчанта, которые берутся со страницы "Управление сертификатами":
 
