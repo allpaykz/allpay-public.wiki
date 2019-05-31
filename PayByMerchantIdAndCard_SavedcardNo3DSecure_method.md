@@ -4,7 +4,7 @@
 
 При оплате SAVED_CARD_NO3DSECURE-методом пользователю не нужно переходить на страницу epay. Запрос осуществляется на следующие url:
 
-url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantId
+url beta: http://mfs.beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantId
 
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantId
 
