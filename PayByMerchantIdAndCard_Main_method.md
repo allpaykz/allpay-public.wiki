@@ -4,7 +4,7 @@
 
 При оплате MAIN-методом пользователь заполняет все данные по карточке при переходе на страницу epay. Запрос осуществляется на следующие url:
 
-url beta: http://beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdMain
+url beta: http://mfs.beta.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdMain
 
 url prod: http://mfs.allpay.kz/mfs/webresources/integrationApiThroughPayService/createTransactionForPayByMerchantIdMain
 
