@@ -2,7 +2,7 @@
 
 English documentation is [here](https://docs.google.com/document/d/1qvnIg0pD-IP8gtnqC57RiFvD4ZeiOk82TGtqg3P492Y/edit?usp=sharing)
 
-Адрес на [бете](http://beta.allpay.kz/allpay-public-soap/CashOutTransactionManagementService?wsdl) и [боевая](http://mfs.allpay.kz/allpay-public-soap/CashOutTransactionManagementService?wsdl)
+Адрес на [бете](http://mfs.beta.allpay.kz/allpay-public-soap/CashOutTransactionManagementService?wsdl) и [боевая](http://mfs.allpay.kz/allpay-public-soap/CashOutTransactionManagementService?wsdl)
 
 ### 1.1 Пример запроса на проверку возможности проведения транзакции (checkCashOut)
 
