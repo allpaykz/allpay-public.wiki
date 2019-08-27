@@ -22,8 +22,6 @@
                <lang>?</lang>
                <timestamp>?</timestamp>
                <requester>?</requester>
-               <!--Optional:-->
-               <token>?</token>
             </header>
             <fromUserName>?</fromUserName>
             <amount>?</amount>
@@ -89,8 +87,6 @@
                <lang>ru</lang>
                <timestamp>2018-08-09T11:20:22.414+06:00</timestamp>
                <requester>81306469</requester>
-               <!--Optional:-->
-               <token>?</token>
             </header>
             <fromUserName>996333444222</fromUserName>
             <amount>100</amount>
