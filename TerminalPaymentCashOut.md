@@ -91,6 +91,7 @@
             <fromUserName>996333444222</fromUserName>
             <amount>100</amount>
             <GUID>12332177678</GUID>
+            <paymentDate>2018-08-09T11:20:22.414+06:00</paymentDate>
          </CashOutThroughPayRequest>
       </ns:createCashOutThroughPayment>
    </soapenv:Body>
