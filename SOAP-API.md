@@ -90,4 +90,4 @@ ZlF+MGq0SbhcNZl6fpY=</SignatureValue></Signature></soap:Header><soap:Body><ns2:c
 3. Подписать полученное сообщение по следующему [примеру](https://github.com/allpaykz/allpay-public/blob/246a0a7975821a1ab5a51056239b6310aea6746b/webshop-integration/webshop-integration-keypair/src/main/java/kz/allpay/mfs/webshop/signature/SignatureUtils.java#L70). А именно подписать весь документ используюя RSA_SHA1, канноникализацию в метаданных использовать - exclusive with comments. Сам ключ брать из архива, номер которого указан в certificateNumber
 4. Поместить подпись в "/Envelope/Header" чтобы получилось как в вышеприведенном примере.
 
-В том числе можно проверять подпись на корректность [здесь](https://tools.chilkat.io/xmlDsigVerify.cshtml)
+В том числе можно проверять подпись на корректность а также сгенерировать код [здесь](https://tools.chilkat.io/xmlDsigVerify.cshtml)
