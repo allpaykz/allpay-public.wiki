@@ -1,5 +1,7 @@
 Основные принципы и диаграмма [здесь](https://github.com/allpaykz/allpay-public/wiki/TerminalPayment)
 
+### Запрос pay
+
 Пример запроса(bash):
 
 ```
@@ -22,3 +24,8 @@ form-data:
     valueDate=1458028247000 - дата unix time stamp в миллисекундах
     rrn='"$RRN" - уникальный номер транзакции(в виде integer или uuid)
 
+### Запрос check
+
+Запрос аналогичен запросу pay отличие в ссылке:
+Вместе /mfs/webresources/smartQala/cashIn, необходимо отправлять запрос на /mfs/webresources/smartQala/cashInCheck
+Поле amount в запросе check - опционально.
