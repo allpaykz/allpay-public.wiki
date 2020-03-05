@@ -13,12 +13,15 @@ curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=
 Теперь каждое поле по отдельности(кроме стандартных):
 
 Headers:
-X-AP-INT-CertificateNumber: 2675 - хедер авторизации. Выдается аналитиками allpay
-Authorization: Basic dXNlcjE6cGFzczE= - хедер авторизации. Выдается аналитиками allpay
-X-AP-INT-RequesterLoginName: 90693415 - хедер авторизации. Выдается аналитиками allpay
+
+    X-AP-INT-CertificateNumber: 2675 - хедер авторизации. Выдается аналитиками allpay
+    Authorization: Basic dXNlcjE6cGFzczE= - хедер авторизации. Выдается аналитиками allpay
+    X-AP-INT-RequesterLoginName: 90693415 - хедер авторизации. Выдается аналитиками allpay
 
 form-data:
-loginName=77072734954 - логин клиента чей счет необходимо пополнить
-amount=10 - сумма пополнения(ту которую внес пользователь)
-valueDate=1458028247000 - дата unix time stamp в миллисекундах
-rrn='"$RRN" - уникальный номер транзакции(в виде integer или uuid)
+
+    loginName=77072734954 - логин клиента чей счет необходимо пополнить
+    amount=10 - сумма пополнения(ту которую внес пользователь)
+    valueDate=1458028247000 - дата unix time stamp в миллисекундах
+    rrn='"$RRN" - уникальный номер транзакции(в виде integer или uuid)
+
