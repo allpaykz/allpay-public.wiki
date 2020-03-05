@@ -1,7 +1,4 @@
-Основные принципы и диаграмма:
-```
-https://github.com/allpaykz/allpay-public/wiki/TerminalPayment
-```
+Основные принципы и диаграмма [здесь](https://github.com/allpaykz/allpay-public/wiki/TerminalPayment)
 
 Пример запроса(bash):
 
