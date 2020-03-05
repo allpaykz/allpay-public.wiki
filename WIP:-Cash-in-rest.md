@@ -1,9 +1,14 @@
 Основные принципы и диаграмма:
+```
 https://github.com/allpaykz/allpay-public/wiki/TerminalPayment
+```
 
 Пример запроса(bash):
+
+```
 RRN=$(uuidgen)
 curl -X POST --header 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' --header 'Accept: application/json' --header 'X-AP-INT-CertificateNumber: 2675' --header 'Authorization: Basic dXNlcjE6cGFzczE=' --header 'X-AP-INT-RequesterLoginName: 90693415' -d 'clientLoginName=77072734954&amount=10&valueDate=1458028247000&rrn='"$RRN" 'https://portal.beta.innopay.kz/mfs/webresources/smartQala/cashIn'
+```
 
 Теперь каждое поле по отдельности(кроме стандартных):
 
