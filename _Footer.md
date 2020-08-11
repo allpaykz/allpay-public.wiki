@@ -1,3 +1,3 @@
 <p align="center">
-<img src="https://allpay.kz/images/logo.png" alt="allpay">
+<img src="https://alpha.innopay.kz/assets/innopay.svg" alt="innopay">
 </p>
