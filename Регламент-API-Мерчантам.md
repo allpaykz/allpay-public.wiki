@@ -376,4 +376,48 @@
 
 Для платформ для которых не сущетствует нативной библиотеки для подписи, подпись будет необходимо реализовать самостоятельно. [Здесь](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-demo/src/main/java/kz/allpay/mfs/restejb/TestWebshopServices.java#L122) находится точка входа для подписи. Этот вызов ведет [сюда](https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/main/java/kz/allpay/mfs/webshop/signature/SignatureUtils.java#L64) и сорсы данного класса(SignatureUtils) можно взять за основу при реализации.
 
+### Пример подписи
+
+Если взять приватный ключ:
+https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/test/resources/mockKeys/TEST.priv.pem
+
+и подписать им:
+https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/test/resources/WebShopRequest.xml
+
+То получится такой xml:
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><WSReq:WebShopRequest xmlns:WSReq="http://allpay.kz/xsd/1.0.0/WebShopRequest.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://allpay.kz/xsd/1.0.0/WebShopRequest.xsd http://allpay.kz/xsd/1.0.0/WebShopRequest.xsd">
+    <WSReq:ShopName>string</WSReq:ShopName>
+    <WSReq:InvoiceNumber>string</WSReq:InvoiceNumber>
+    <WSReq:Merchant>
+        <WSReq:MerchantID>string</WSReq:MerchantID>
+        <WSReq:WalletID>string</WSReq:WalletID>
+    </WSReq:Merchant>
+    <!--Optional:-->
+    <WSReq:Cart>
+        <!--1 or more repetitions:-->
+        <WSReq:Items>
+            <WSReq:Code>string</WSReq:Code>
+            <WSReq:Name>string</WSReq:Name>
+            <!--Optional:-->
+            <WSReq:Description>string</WSReq:Description>
+            <WSReq:Quantity>1000.00</WSReq:Quantity>
+            <WSReq:Cost>1000.00</WSReq:Cost>
+        </WSReq:Items>
+    </WSReq:Cart>
+    <WSReq:TotalCost>1000.00</WSReq:TotalCost>
+    <!--Optional:-->
+    <WSReq:SuccessLink>string</WSReq:SuccessLink>
+    <!--Optional:-->
+    <WSReq:FailureLink>string3</WSReq:FailureLink>
+    <WSReq:ResponseURL>string2</WSReq:ResponseURL>
+    <WSReq:TimeoutInSeconds>600</WSReq:TimeoutInSeconds>
+    <WSReq:AutoTransaction>false</WSReq:AutoTransaction>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#WithComments"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>zAxQWVotXo8PnKnZzJ+dRIYqKAQ=</DigestValue></Reference></SignedInfo><SignatureValue>FgwFP1Y6VKwLm/ZjRDWOoqVm2j5mnaOqzp20lFfUgUwTQ26uQyUoXZ2LZNmTrCCym7PNjsSN3sQ8
+b0BQWI9Z7ILMZsLcLGRraFOq30oEM0nSSdYMHevzpRpxTu7T66nF/TyZ+MPC05ic//PV2Ab+OC+J
+ue28zOnbZzWAqYqnVOQ=</SignatureValue></Signature></WSReq:WebShopRequest>
+```
+
+Который валидируется таким ключом:
+https://github.com/allpaykz/allpay-public/blob/develop/webshop-integration/webshop-integration-keypair/src/test/resources/mockKeys/TEST.pub.pem
 
