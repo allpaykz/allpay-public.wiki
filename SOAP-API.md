@@ -91,3 +91,66 @@ ZlF+MGq0SbhcNZl6fpY=</SignatureValue></Signature></soap:Header><soap:Body><ns2:c
 4. Поместить подпись в "/Envelope/Header" чтобы получилось как в вышеприведенном примере.
 
 В том числе можно проверять подпись на корректность а также сгенерировать код [здесь](https://tools.chilkat.io/xmlDsigVerify.cshtml)
+
+### Еще пример
+
+Допустим имеем ключи:
+```
+-----BEGIN RSA PRIVATE KEY-----
+MIICXAIBAAKBgQDMuzR3ZgSlAPcJ3H3da8x/hJe7Ec8x27yAPWgIEzCy7SZJ6MJC
+f8TNSm4yru7Dm/5hucsgXxapkhRZ3I5prXraENl0nN810GM/BEOgWo6A3joO9g1K
+sud69zTxAIa9y+USVluOZz58iPDvWGxJ6b1n7zUyiskRrfOP+wa3bh6VLwIDAQAB
+AoGAKvqJ0x7pjrIbKkjNa3Q74/Ez4SOl+XOFqO47LqbIrGc4iH+CeG9WIzqi06UB
+nrLavi1AxTTxDvwJpau1gd3XUhviDO5e9sQAr3xbFNjtl0pBfdJAkLkZd6FNyBzf
+rAhuwp9PZq7nm6nx4sSdWtwuQCCXfg8/P5oOJkNY+/BqnoECQQDoLhnh5DTYqeqy
+XFSJ37FCpQDGaDs0ttoEU5oRmpbhucHZPk1BZSw/0QplitkS0xMeVlUeIOBRRm24
+TZTzNtfPAkEA4bwykWBbAmCn/xcYPEMulSEq2KEsCvg8HqfajK38j/uyeUfdjjsQ
+6tS1FNFyvwC6lRxeZZldlgdfoxYJL2xkoQJBAL3YLDujUH60eP48NrfBm3xF1Ntm
+kLqqpJuTDFBGmgaZz+JlaeAF7OeFcr3SiWo2AtT0fIa1FRX/w2lGrnssJcsCQHhB
+7KaqMJHpsFYjlZO1LsHf85WI94+4gz7JqZK8tgp2yrP150B4kyCnxPicRIcg+kWp
+4Vg7BjKBJyAZAzeyhUECQFG69Y+V1x/yl+Y4AchTo4BNPmIhFM5xK1kHHprw7W+0
+rsWDXZDgeTUUmndXsGQr3O9BcrhL3K1PQfnIwsNi/EU=
+-----END RSA PRIVATE KEY-----
+
+-----BEGIN PUBLIC KEY-----
+MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDMuzR3ZgSlAPcJ3H3da8x/hJe7
+Ec8x27yAPWgIEzCy7SZJ6MJCf8TNSm4yru7Dm/5hucsgXxapkhRZ3I5prXraENl0
+nN810GM/BEOgWo6A3joO9g1Ksud69zTxAIa9y+USVluOZz58iPDvWGxJ6b1n7zUy
+iskRrfOP+wa3bh6VLwIDAQAB
+-----END PUBLIC KEY-----
+```
+
+И неподписанный запрос:
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+<SOAP-ENV:Header>
+</SOAP-ENV:Header>
+<SOAP-ENV:Body xmlns:SOAP-SEC="http://schemas.xmlsoap.org/soap/security/2000-12" SOAP-SEC:id="Body">
+<tran:getTransaction xmlns:tran="http://www.allpay.kz/mfs/soap/TransactionManagement">
+<GetTransactionRequest>
+<transactionNumber>1</transactionNumber>
+</GetTransactionRequest>
+</tran:getTransaction>
+</SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
+```
+
+Подписав приватным ключем, получаем:
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+<SOAP-ENV:Header>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#WithComments"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>78Jh+h7250SEZaFDwPH9IaR0yx4=</DigestValue></Reference></SignedInfo><SignatureValue>v/G+PFikMm0iLjZ9jcZoDQYolGyhLPuD7Rd9hRglH1K7sCds3tW3Qc93oW7l9AyP9ReXfO3gIz1V
+O6xu1gr0VcJDrtSRiG8KFE80lnbliJ7rxUHx68kvbpOsKEFOuiCzTuquRfEa4PknMZQpHDp2qFAx
+UvtCeAWWrN5hh0YzGLs=</SignatureValue></Signature></SOAP-ENV:Header>
+<SOAP-ENV:Body xmlns:SOAP-SEC="http://schemas.xmlsoap.org/soap/security/2000-12" SOAP-SEC:id="Body">
+<tran:getTransaction xmlns:tran="http://www.allpay.kz/mfs/soap/TransactionManagement">
+<GetTransactionRequest>
+<transactionNumber>1</transactionNumber>
+</GetTransactionRequest>
+</tran:getTransaction>
+</SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
+```
+
+Его же можно валидировать публичным ключем
